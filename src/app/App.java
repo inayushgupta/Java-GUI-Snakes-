@@ -26,12 +26,13 @@ public class App {
         mainContainer = new JPanel(mainLayout);
 
         // Screens
-        mainContainer.add("MENU", menuScreen.create());
-        mainContainer.add("GAME", gameScreen.create());
-        mainContainer.add("OVER", gameOverScreen.create());
+        mainContainer.add("MENU", menuScreen);
+        mainContainer.add("GAME", gameScreen);
+        mainContainer.add("OVER", gameOverScreen);
 
         JFrame mainFrame = new JFrame("Snake Game By Ayush Gupta");
         mainFrame.add(mainContainer);
+        mainFrame.setResizable(false);
         mainFrame.setSize(new Dimension(600, 600));
         mainFrame.setLocationRelativeTo(null);
         mainFrame.setVisible(true);

@@ -8,22 +8,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 
-public class MenuScreen {
-
+public class MenuScreen extends JPanel implements ActionListener {
 
     private App app;
 
     public MenuScreen(App app) {
         this.app = app;
-    }
 
-    public JPanel create() {
-        JPanel menuScreen = new JPanel();
-
-        // Settings
-        menuScreen.setLayout(new BoxLayout(menuScreen, BoxLayout.Y_AXIS));
-        menuScreen.setSize(new Dimension(600, 600));
-
+        setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        setPreferredSize(new Dimension(600, 600));
 
         // Sub-Components
         JLabel title = new JLabel("Welcome to Snakes!");
@@ -34,47 +27,37 @@ public class MenuScreen {
         JButton mediumButton = this.createButton("MEDIUM");
         JButton hardButton = this.createButton("HARD");
 
-        // Button Event Listeners
-        easyButton.addActionListener(new ButtonListner());
-        mediumButton.addActionListener(new ButtonListner());
-        hardButton.addActionListener(new ButtonListner());
+        add(title);
+        add(subTitle);
+        add(easyButton);
+        add(mediumButton);
+        add(hardButton);
 
-        // Menu Creation
-        menuScreen.add(title);
-        menuScreen.add(subTitle);
-        menuScreen.add(easyButton);
-        menuScreen.add(mediumButton);
-        menuScreen.add(hardButton);
-
-        return menuScreen;
     }
+
 
     private JButton createButton(String text) {
         JButton newButton = new JButton(text);
         newButton.setActionCommand(text);
+        newButton.addActionListener(this);
         return newButton;
     }
 
-    private class ButtonListner implements ActionListener {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        String command = e.getActionCommand();
 
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            String command = e.getActionCommand();
-
-            // RESET THE GAME STATE HERE
-            switch (command) {
-                case "EASY" -> {
-                    // TODO:
-                }
-                case "MEDIUM" -> {
-                    // TODO:
-                }
-                case "HARD" -> {
-                    // TODO:
-                }
+        // RESET THE GAME STATE HERE
+        switch (command) {
+            case "EASY" -> {
+                // TODO:
             }
-
-            app.mainLayout.show(app.mainContainer, "GAME");
-        }
+            case "MEDIUM" -> {
+                // TODO:
+            }
+            case "HARD" -> {
+                // TODO:
+            }
+    }
     }
 }
