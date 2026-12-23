@@ -5,6 +5,6 @@ public class Main {
 
     static void main() {
         App app = new App();
-        SwingUtilities.invokeLater(app::start);
+        SwingUtilities.invokeLater(app::showMenuScreen);
     }
 }

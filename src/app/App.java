@@ -10,32 +10,48 @@ import java.awt.*;
 
 public class App {
 
-    public JPanel mainContainer;
-    public CardLayout mainLayout;
+
+    // Main Frame where screens will show
+    private JFrame mainFrame = new JFrame();
 
     // Screen Objects with "app" passed to manage state
-    public MenuScreen menuScreen = new MenuScreen(this);
-    public GameScreen gameScreen = new GameScreen(this);
-    public GameOverScreen gameOverScreen = new GameOverScreen(this);
+    public MenuScreen menuScreen;
+    public GameScreen gameScreen;
+    public GameOverScreen gameOverScreen;
 
-    public void start() {
-        System.out.println("Hello, World");
-
-        // Setting up screen
-        mainLayout = new CardLayout();
-        mainContainer = new JPanel(mainLayout);
-
-        // Screens
-        mainContainer.add("MENU", menuScreen);
-        mainContainer.add("GAME", gameScreen);
-        mainContainer.add("OVER", gameOverScreen);
-
-        JFrame mainFrame = new JFrame("Snake Game By Ayush Gupta");
-        mainFrame.add(mainContainer);
+    public App() {
+        mainFrame.setName("Snake Game By Ayush");
+        mainFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         mainFrame.setResizable(false);
-        mainFrame.setSize(new Dimension(600, 600));
+
+        menuScreen = new MenuScreen(this);
+        gameScreen = new GameScreen(this);
+        gameOverScreen = new GameOverScreen(this);
+
+        // Adding the starting screen
+        mainFrame.add(menuScreen);
+        mainFrame.pack();
         mainFrame.setLocationRelativeTo(null);
         mainFrame.setVisible(true);
+    }
+
+    private void setScreen(JPanel screen) {
+        mainFrame.getContentPane().removeAll();
+        mainFrame.add(screen);
+        mainFrame.revalidate();
+        mainFrame.repaint();
+    }
+
+    public void showGameScreen(int delayMs) {
+        setScreen(gameScreen);
+        gameScreen.start(delayMs);
+    }
+    public void showMenuScreen() {
+        setScreen(menuScreen);
+    }
+    public void showGameOverScreen(int finalScore) {
+        gameOverScreen.setScoreLabel(finalScore);
+        setScreen(gameOverScreen);
     }
 
 }

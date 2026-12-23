@@ -33,13 +33,14 @@ public class Snake {
     }
 
     public Cell getNextHead() {
+        currDirection = nextDirection;
         Cell head = snakeBody.getFirst();
         return switch (currDirection) {
             case UP ->
-                new Cell(head.getRow() + 1, head.getCol());
+                new Cell(head.getRow() - 1, head.getCol());
 
             case DOWN ->
-                new Cell(head.getRow() - 1, head.getCol());
+                new Cell(head.getRow() + 1, head.getCol());
 
             case LEFT ->
                 new Cell(head.getRow(), head.getCol() - 1);

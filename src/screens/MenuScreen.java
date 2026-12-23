@@ -50,13 +50,13 @@ public class MenuScreen extends JPanel implements ActionListener {
         // RESET THE GAME STATE HERE
         switch (command) {
             case "EASY" -> {
-                // TODO:
+                app.showGameScreen(100);
             }
             case "MEDIUM" -> {
-                // TODO:
+                app.showGameScreen(70);
             }
             case "HARD" -> {
-                // TODO:
+                app.showGameScreen(40);
             }
     }
     }
